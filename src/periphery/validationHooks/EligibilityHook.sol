@@ -27,6 +27,8 @@ interface IEligibilityHook is IValidationHookIntrospection {
         uint64 probationEpochs;
         /// @notice The most currency a provider, and a cluster of providers, may commit
         uint128 cap;
+        /// @notice The least currency one bid may commit, so that a first bid is not free
+        uint128 minBid;
     }
 
     /// @notice Set the rules of an auction. They cannot be changed afterwards
@@ -41,6 +43,8 @@ interface IEligibilityHook is IValidationHookIntrospection {
 ///      name that the bid's owner holds. The sender of the bid must be an account of that name under
 ///      ENSIP-28, on this chain, so a provider may bid from a separate wallet.
 ///      Capping the committed currency also caps the units: they are at most `cap / floorPrice`.
+///      What an outbid bid committed stays counted, since the auction does not report it back: a
+///      provider that reached the cap cannot bid in that auction again.
 contract EligibilityHook is IEligibilityHook, ValidationHookIntrospection, Ownable {
     struct Commitment {
         uint128 amount;
@@ -60,7 +64,7 @@ contract EligibilityHook is IEligibilityHook, ValidationHookIntrospection, Ownab
 
     /// @notice Emitted when the rules of an auction are set
     event AuctionRegistered(
-        address indexed auction, string intent, uint64 scoreEpoch, uint64 probationEpochs, uint128 cap
+        address indexed auction, string intent, uint64 scoreEpoch, uint64 probationEpochs, uint128 cap, uint128 minBid
     );
 
     /// @notice The caller is not a registered auction
@@ -77,6 +81,8 @@ contract EligibilityHook is IEligibilityHook, ValidationHookIntrospection, Ownab
     error AccountNotListed(address account);
     /// @notice The sender's ENSIP-28 consent does not verify
     error NoConsent(address account, Ensip28Verifier.Reason reason);
+    /// @notice The bid commits less than the auction takes
+    error BidTooSmall(uint128 amount, uint128 minBid);
     /// @notice The provider would commit more than the cap
     error CapExceeded(uint256 committed, uint256 cap);
     /// @notice The providers of its cluster would together commit more than the cap
@@ -92,9 +98,9 @@ contract EligibilityHook is IEligibilityHook, ValidationHookIntrospection, Ownab
 
     /// @inheritdoc IEligibilityHook
     function register(address auction, Rules calldata rules) external onlyOwner {
-        if ($rules[auction].cap != 0 || rules.cap == 0) revert InvalidRegistration();
+        if ($rules[auction].cap != 0 || rules.cap == 0 || rules.minBid > rules.cap) revert InvalidRegistration();
         $rules[auction] = rules;
-        emit AuctionRegistered(auction, rules.intent, rules.scoreEpoch, rules.probationEpochs, rules.cap);
+        emit AuctionRegistered(auction, rules.intent, rules.scoreEpoch, rules.probationEpochs, rules.cap, rules.minBid);
     }
 
     /// @inheritdoc IEligibilityHook
@@ -107,6 +113,7 @@ contract EligibilityHook is IEligibilityHook, ValidationHookIntrospection, Ownab
         Rules storage rules = $rules[msg.sender];
         uint256 cap = rules.cap;
         if (cap == 0) revert UnknownAuction(msg.sender);
+        if (amount < rules.minBid) revert BidTooSmall(amount, rules.minBid);
 
         (address resolver, bytes32 node, bytes memory name) = NAMES.liveProvider(owner_, abi.decode(hookData, (string)));
         if (resolver == address(0)) revert NotLiveProvider(owner_);

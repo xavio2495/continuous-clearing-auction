@@ -137,6 +137,12 @@ contract EligibilityHookTest is Test {
         rules.cap = 0;
         vm.expectRevert(EligibilityHook.InvalidRegistration.selector);
         hook.register(makeAddr('other'), rules);
+
+        // a minimum bid above the cap would make every bid impossible
+        rules.cap = 1;
+        rules.minBid = 2;
+        vm.expectRevert(EligibilityHook.InvalidRegistration.selector);
+        hook.register(makeAddr('other'), rules);
         assertEq(hook.rulesOf(auction).intent, INTENT);
         assertEq(hook.rulesOf(auction).cap, CAP);
     }
@@ -285,6 +291,25 @@ contract EligibilityHookTest is Test {
         real.onTokensReceived();
     }
 
+    /// @dev A dust bid cannot buy an early place in the order of first bids
+    function test_validate_whenTheBidIsBelowTheMinimum_reverts() public {
+        IEligibilityHook.Rules memory rules = _rules();
+        rules.minBid = 1 ether;
+        address picky = address(new MockBids());
+        hook.register(picky, rules);
+
+        vm.startPrank(picky);
+        vm.expectRevert(abi.encodeWithSelector(EligibilityHook.BidTooSmall.selector, 1 ether - 1, 1 ether));
+        hook.validate(0, 1 ether - 1, alpha, alpha, abi.encode('alpha'));
+        (, uint128 firstBid) = hook.committedBy(picky, alpha);
+        assertEq(firstBid, 0);
+
+        hook.validate(0, 1 ether, alpha, alpha, abi.encode('alpha'));
+        (, firstBid) = hook.committedBy(picky, alpha);
+        assertEq(firstBid, 1);
+        vm.stopPrank();
+    }
+
     function test_validate_remembersTheFirstBidOfAProvider() public {
         MockBids(auction).setNextBidId(7);
         _validate(alpha, alpha, 'alpha', 1);
@@ -299,7 +324,9 @@ contract EligibilityHookTest is Test {
     }
 
     function _rules() internal pure returns (IEligibilityHook.Rules memory) {
-        return IEligibilityHook.Rules({intent: INTENT, scoreEpoch: SCORE_EPOCH, probationEpochs: PROBATION, cap: CAP});
+        return IEligibilityHook.Rules({
+            intent: INTENT, scoreEpoch: SCORE_EPOCH, probationEpochs: PROBATION, cap: CAP, minBid: 0
+        });
     }
 
     function _provider(string memory label, address provider, uint256 cluster) internal {
