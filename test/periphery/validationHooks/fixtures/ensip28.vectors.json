@@ -1,0 +1,800 @@
+{
+  "schema": 1,
+  "domain": {
+    "version": "1",
+    "name": "ENS Name Owned Accounts"
+  },
+  "type": "Consent(bytes32 node,uint256 accountChainId,address account,uint256 expiresAt)",
+  "cases": [
+    {
+      "id": "eoa_valid",
+      "recordsChainId": "11155111",
+      "name": "agent.ether8.eth",
+      "node": "0x9baa58e03304519b5317a10306da765f30fd3d87779f57f94ba14fc7c508bccc",
+      "accountChainId": "11155111",
+      "now": "1800000000",
+      "accounts": [
+        {
+          "account": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+          "code": null,
+          "recordData": "0x000000000000000000000000000000000000000000000000000000006b4b2380000000000000000000000000000000000000000000000000000000000000004000000000000000000000000000000000000000000000000000000000000000416699d53ed89893edccd14b25ed330c4064a66016a15f0216e2e793d51c321c6b2f933eb814a1de3375ba0ccd1a14893740b9dd1bafcbe5bf98c79d27606a08271b00000000000000000000000000000000000000000000000000000000000000",
+          "consentHash": "0x07d41412ebc47d7a4b1e212998a66055ac65ed6f7ab012dd0c68c02868dd9a27",
+          "expect": {
+            "verified": true,
+            "reason": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "eoa_valid_other_account_chain",
+      "recordsChainId": "11155111",
+      "name": "agent.ether8.eth",
+      "node": "0x9baa58e03304519b5317a10306da765f30fd3d87779f57f94ba14fc7c508bccc",
+      "accountChainId": "8453",
+      "now": "1800000000",
+      "accounts": [
+        {
+          "account": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+          "code": null,
+          "recordData": "0x000000000000000000000000000000000000000000000000000000006b4b2380000000000000000000000000000000000000000000000000000000000000004000000000000000000000000000000000000000000000000000000000000000411f27b4e42460de042780fb020e07066adab9037709f7a1fb7e290360457bfe894f56dad60a7ddce5b660a527819f6709f56840115a7c015ab3e09104cf18c4ae1c00000000000000000000000000000000000000000000000000000000000000",
+          "consentHash": "0x759d6afeb2040453a2e18d238efe3f6f9af0e7aec85b6c50813ef08acda1a1a3",
+          "expect": {
+            "verified": true,
+            "reason": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "eoa_wrong_signer",
+      "recordsChainId": "11155111",
+      "name": "agent.ether8.eth",
+      "node": "0x9baa58e03304519b5317a10306da765f30fd3d87779f57f94ba14fc7c508bccc",
+      "accountChainId": "11155111",
+      "now": "1800000000",
+      "accounts": [
+        {
+          "account": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+          "code": null,
+          "recordData": "0x000000000000000000000000000000000000000000000000000000006b4b238000000000000000000000000000000000000000000000000000000000000000400000000000000000000000000000000000000000000000000000000000000041074923e62b4e844fa737b175b4090868c4fceeed6ed1ab3da5768fe55740c9f65db7d7cf19d033ff5fc53e6edbb3f93d2087fdeb6c3dddb36ca79e59220dc6ba1b00000000000000000000000000000000000000000000000000000000000000",
+          "consentHash": "0x07d41412ebc47d7a4b1e212998a66055ac65ed6f7ab012dd0c68c02868dd9a27",
+          "expect": {
+            "verified": false,
+            "reason": "signature_mismatch"
+          }
+        }
+      ]
+    },
+    {
+      "id": "replay_other_name",
+      "recordsChainId": "11155111",
+      "name": "agent.ether8.eth",
+      "node": "0x9baa58e03304519b5317a10306da765f30fd3d87779f57f94ba14fc7c508bccc",
+      "accountChainId": "11155111",
+      "now": "1800000000",
+      "accounts": [
+        {
+          "account": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+          "code": null,
+          "recordData": "0x000000000000000000000000000000000000000000000000000000006b4b2380000000000000000000000000000000000000000000000000000000000000004000000000000000000000000000000000000000000000000000000000000000417775024d63bb5b7d267d237b61da97dfcbfc3c17dc22083a5df5312f5240a5b111eb6fc5f75b8b8709b42dc763cadca8d20f1b858e56fa468c53e56454382a691c00000000000000000000000000000000000000000000000000000000000000",
+          "consentHash": "0x07d41412ebc47d7a4b1e212998a66055ac65ed6f7ab012dd0c68c02868dd9a27",
+          "expect": {
+            "verified": false,
+            "reason": "signature_mismatch"
+          }
+        }
+      ]
+    },
+    {
+      "id": "replay_other_account_chain",
+      "recordsChainId": "11155111",
+      "name": "agent.ether8.eth",
+      "node": "0x9baa58e03304519b5317a10306da765f30fd3d87779f57f94ba14fc7c508bccc",
+      "accountChainId": "11155111",
+      "now": "1800000000",
+      "accounts": [
+        {
+          "account": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+          "code": null,
+          "recordData": "0x000000000000000000000000000000000000000000000000000000006b4b238000000000000000000000000000000000000000000000000000000000000000400000000000000000000000000000000000000000000000000000000000000041502fe18eb5c356241d90d22a67f96d504eaa2b436cce3a95648e70252a4091c178f204196539b873cbbd229fef823459f3b67f4828ca0c42553676ecf43904941b00000000000000000000000000000000000000000000000000000000000000",
+          "consentHash": "0x07d41412ebc47d7a4b1e212998a66055ac65ed6f7ab012dd0c68c02868dd9a27",
+          "expect": {
+            "verified": false,
+            "reason": "signature_mismatch"
+          }
+        }
+      ]
+    },
+    {
+      "id": "replay_other_account",
+      "recordsChainId": "11155111",
+      "name": "agent.ether8.eth",
+      "node": "0x9baa58e03304519b5317a10306da765f30fd3d87779f57f94ba14fc7c508bccc",
+      "accountChainId": "11155111",
+      "now": "1800000000",
+      "accounts": [
+        {
+          "account": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+          "code": null,
+          "recordData": "0x000000000000000000000000000000000000000000000000000000006b4b238000000000000000000000000000000000000000000000000000000000000000400000000000000000000000000000000000000000000000000000000000000041ddaf24b4d6be8e2862e93ccc3270e68974e8414ca88274473f3079b0ee6f29fb5233de0a3a3dd0538c2a754d0c05e25b5c502d29ecdfed721e7d641e89638c5e1b00000000000000000000000000000000000000000000000000000000000000",
+          "consentHash": "0x07d41412ebc47d7a4b1e212998a66055ac65ed6f7ab012dd0c68c02868dd9a27",
+          "expect": {
+            "verified": false,
+            "reason": "signature_mismatch"
+          }
+        }
+      ]
+    },
+    {
+      "id": "replay_other_deployment",
+      "recordsChainId": "11155111",
+      "name": "agent.ether8.eth",
+      "node": "0x9baa58e03304519b5317a10306da765f30fd3d87779f57f94ba14fc7c508bccc",
+      "accountChainId": "11155111",
+      "now": "1800000000",
+      "accounts": [
+        {
+          "account": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+          "code": null,
+          "recordData": "0x000000000000000000000000000000000000000000000000000000006b4b2380000000000000000000000000000000000000000000000000000000000000004000000000000000000000000000000000000000000000000000000000000000415f30b6617dd34a1cc22c5f3e1ca2b13f625c4cb1afc67a35ce95824b6631371556127ab198ce637b785098065684511d4df00faf807042886f82481532e395461c00000000000000000000000000000000000000000000000000000000000000",
+          "consentHash": "0x07d41412ebc47d7a4b1e212998a66055ac65ed6f7ab012dd0c68c02868dd9a27",
+          "expect": {
+            "verified": false,
+            "reason": "signature_mismatch"
+          }
+        }
+      ]
+    },
+    {
+      "id": "expiry_differs_from_signed",
+      "recordsChainId": "11155111",
+      "name": "agent.ether8.eth",
+      "node": "0x9baa58e03304519b5317a10306da765f30fd3d87779f57f94ba14fc7c508bccc",
+      "accountChainId": "11155111",
+      "now": "1800000000",
+      "accounts": [
+        {
+          "account": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+          "code": null,
+          "recordData": "0x000000000000000000000000000000000000000000000000000000006b4b2380000000000000000000000000000000000000000000000000000000000000004000000000000000000000000000000000000000000000000000000000000000410eba58ba25b708c02cd44355a8a3bd3bdef0d5d5ae971274500f328ec92810257800b922d9baeb132bf2f82229ba666d5f3a40f07e6032c05f8e94ff93d73ee71b00000000000000000000000000000000000000000000000000000000000000",
+          "consentHash": "0x07d41412ebc47d7a4b1e212998a66055ac65ed6f7ab012dd0c68c02868dd9a27",
+          "expect": {
+            "verified": false,
+            "reason": "signature_mismatch"
+          }
+        }
+      ]
+    },
+    {
+      "id": "no_record",
+      "recordsChainId": "11155111",
+      "name": "agent.ether8.eth",
+      "node": "0x9baa58e03304519b5317a10306da765f30fd3d87779f57f94ba14fc7c508bccc",
+      "accountChainId": "11155111",
+      "now": "1800000000",
+      "accounts": [
+        {
+          "account": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+          "code": null,
+          "recordData": "0x",
+          "consentHash": "0xab1dd46e47fd685a3d11b6b496267573c9d1dafe3957df7285d52b0685a2a857",
+          "expect": {
+            "verified": false,
+            "reason": "no_record"
+          }
+        }
+      ]
+    },
+    {
+      "id": "malformed_record",
+      "recordsChainId": "11155111",
+      "name": "agent.ether8.eth",
+      "node": "0x9baa58e03304519b5317a10306da765f30fd3d87779f57f94ba14fc7c508bccc",
+      "accountChainId": "11155111",
+      "now": "1800000000",
+      "accounts": [
+        {
+          "account": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+          "code": null,
+          "recordData": "0x0000000000000000000000000000000000000000000000000000000000000001",
+          "consentHash": "0xab1dd46e47fd685a3d11b6b496267573c9d1dafe3957df7285d52b0685a2a857",
+          "expect": {
+            "verified": false,
+            "reason": "malformed_record"
+          }
+        }
+      ]
+    },
+    {
+      "id": "zero_expiry",
+      "recordsChainId": "11155111",
+      "name": "agent.ether8.eth",
+      "node": "0x9baa58e03304519b5317a10306da765f30fd3d87779f57f94ba14fc7c508bccc",
+      "accountChainId": "11155111",
+      "now": "1800000000",
+      "accounts": [
+        {
+          "account": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+          "code": null,
+          "recordData": "0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000040000000000000000000000000000000000000000000000000000000000000004145d98ca1c267c0e759ea065136bdddfe09946103831008aebfc91fca8138e8da3b282edb1981c711c4fd4432b5705d1bebc28c2f518a500960445dfa198e81751b00000000000000000000000000000000000000000000000000000000000000",
+          "consentHash": "0xab1dd46e47fd685a3d11b6b496267573c9d1dafe3957df7285d52b0685a2a857",
+          "expect": {
+            "verified": false,
+            "reason": "zero_expiry"
+          }
+        }
+      ]
+    },
+    {
+      "id": "empty_signature",
+      "recordsChainId": "11155111",
+      "name": "agent.ether8.eth",
+      "node": "0x9baa58e03304519b5317a10306da765f30fd3d87779f57f94ba14fc7c508bccc",
+      "accountChainId": "11155111",
+      "now": "1800000000",
+      "accounts": [
+        {
+          "account": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+          "code": null,
+          "recordData": "0x000000000000000000000000000000000000000000000000000000006b4b238000000000000000000000000000000000000000000000000000000000000000400000000000000000000000000000000000000000000000000000000000000000",
+          "consentHash": "0x07d41412ebc47d7a4b1e212998a66055ac65ed6f7ab012dd0c68c02868dd9a27",
+          "expect": {
+            "verified": false,
+            "reason": "empty_signature"
+          }
+        }
+      ]
+    },
+    {
+      "id": "empty_signature_permissive_wallet",
+      "recordsChainId": "11155111",
+      "name": "agent.ether8.eth",
+      "node": "0x9baa58e03304519b5317a10306da765f30fd3d87779f57f94ba14fc7c508bccc",
+      "accountChainId": "11155111",
+      "now": "1800000000",
+      "accounts": [
+        {
+          "account": "0x00000000000000000000000000000000000E8a01",
+          "code": {
+            "behaviour": "always_magic"
+          },
+          "recordData": "0x000000000000000000000000000000000000000000000000000000006b4b238000000000000000000000000000000000000000000000000000000000000000400000000000000000000000000000000000000000000000000000000000000000",
+          "consentHash": "0xcf4df7bd72362271ba31a4014dd4c9a8526dcb3949aad8cf600fe87afeeef03c",
+          "expect": {
+            "verified": false,
+            "reason": "empty_signature"
+          }
+        }
+      ]
+    },
+    {
+      "id": "expired_exactly_now",
+      "recordsChainId": "11155111",
+      "name": "agent.ether8.eth",
+      "node": "0x9baa58e03304519b5317a10306da765f30fd3d87779f57f94ba14fc7c508bccc",
+      "accountChainId": "11155111",
+      "now": "1800000000",
+      "accounts": [
+        {
+          "account": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+          "code": null,
+          "recordData": "0x000000000000000000000000000000000000000000000000000000006b49d20000000000000000000000000000000000000000000000000000000000000000400000000000000000000000000000000000000000000000000000000000000041791dc3b030a47eddddb3d02f475448f341cea48738ef4cf8e76ec4e451d71f511462ff8c37ca39ea13ddc605249e7d1ee1b72389212eb9dd926d42a00e4d7b9f1b00000000000000000000000000000000000000000000000000000000000000",
+          "consentHash": "0xa71a5d4f2e514a8817f087f7eb96844cad560d98d362eb9687b5a93ef5f3790d",
+          "expect": {
+            "verified": false,
+            "reason": "expired"
+          }
+        }
+      ]
+    },
+    {
+      "id": "expired_past",
+      "recordsChainId": "11155111",
+      "name": "agent.ether8.eth",
+      "node": "0x9baa58e03304519b5317a10306da765f30fd3d87779f57f94ba14fc7c508bccc",
+      "accountChainId": "11155111",
+      "now": "1800000000",
+      "accounts": [
+        {
+          "account": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+          "code": null,
+          "recordData": "0x000000000000000000000000000000000000000000000000000000006b49d1ff0000000000000000000000000000000000000000000000000000000000000040000000000000000000000000000000000000000000000000000000000000004190456fbe9a3b01e69c3dcaa7dd2bd6a6d4964fe34257bf97d7805d05c5e5fbcf37addd77bbc263edc003e0bcfa0bc290dfe7370b6f1e3f0eca7f427b93be08bf1b00000000000000000000000000000000000000000000000000000000000000",
+          "consentHash": "0x0d4740e71d3b878bd4a4b70fcfcb25762ff8c2d17ac03560e9df424705da26eb",
+          "expect": {
+            "verified": false,
+            "reason": "expired"
+          }
+        }
+      ]
+    },
+    {
+      "id": "valid_for_one_more_second",
+      "recordsChainId": "11155111",
+      "name": "agent.ether8.eth",
+      "node": "0x9baa58e03304519b5317a10306da765f30fd3d87779f57f94ba14fc7c508bccc",
+      "accountChainId": "11155111",
+      "now": "1800000000",
+      "accounts": [
+        {
+          "account": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+          "code": null,
+          "recordData": "0x000000000000000000000000000000000000000000000000000000006b49d20100000000000000000000000000000000000000000000000000000000000000400000000000000000000000000000000000000000000000000000000000000041f70e971657dec4059deda6b7c0971f1acd6faf6d40492ac7928eb599f97aea0e74784b193f80bc24981aa68f6bf7807282a538a9f38d04de607f66b9571689c91c00000000000000000000000000000000000000000000000000000000000000",
+          "consentHash": "0x53ca554756bf052fe0532706454562307627a435d0c333461aa34087b21a6b63",
+          "expect": {
+            "verified": true,
+            "reason": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "exactly_two_years",
+      "recordsChainId": "11155111",
+      "name": "agent.ether8.eth",
+      "node": "0x9baa58e03304519b5317a10306da765f30fd3d87779f57f94ba14fc7c508bccc",
+      "accountChainId": "11155111",
+      "now": "1800000000",
+      "accounts": [
+        {
+          "account": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+          "code": null,
+          "recordData": "0x000000000000000000000000000000000000000000000000000000006f0c390000000000000000000000000000000000000000000000000000000000000000400000000000000000000000000000000000000000000000000000000000000041a8e8325c6e5f67b5f9a78b2cf8b8387d31c3f0fe353e82a155bb6214744978137630b42cbcd52467c1a031340ee36b871693b7bfb009d4af858d388d568120ca1b00000000000000000000000000000000000000000000000000000000000000",
+          "consentHash": "0x222f52d93da2e7f1b03633381be3c97daa1ce325b16f55e0a730e35a116f7c90",
+          "expect": {
+            "verified": true,
+            "reason": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "two_years_and_one_second",
+      "recordsChainId": "11155111",
+      "name": "agent.ether8.eth",
+      "node": "0x9baa58e03304519b5317a10306da765f30fd3d87779f57f94ba14fc7c508bccc",
+      "accountChainId": "11155111",
+      "now": "1800000000",
+      "accounts": [
+        {
+          "account": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+          "code": null,
+          "recordData": "0x000000000000000000000000000000000000000000000000000000006f0c3901000000000000000000000000000000000000000000000000000000000000004000000000000000000000000000000000000000000000000000000000000000411935eed29b689682b70fd62893f59dcc1959b85c7e906ad5fab397cf7f4eb9824b9dda05b45f24466e3065e0e37f87b5ef39ab062c9155eb640e67700a22a9cd1c00000000000000000000000000000000000000000000000000000000000000",
+          "consentHash": "0xb658480ca275da752bf612bf65a20acedc7024b817901bc37bd71f298cec6fd1",
+          "expect": {
+            "verified": false,
+            "reason": "expiry_too_far"
+          }
+        }
+      ]
+    },
+    {
+      "id": "max_uint256_expiry",
+      "recordsChainId": "11155111",
+      "name": "agent.ether8.eth",
+      "node": "0x9baa58e03304519b5317a10306da765f30fd3d87779f57f94ba14fc7c508bccc",
+      "accountChainId": "11155111",
+      "now": "1800000000",
+      "accounts": [
+        {
+          "account": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+          "code": null,
+          "recordData": "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff00000000000000000000000000000000000000000000000000000000000000400000000000000000000000000000000000000000000000000000000000000041c6fc5c629d818c3b1526d9514c12e4c936d4f0d6a3cf5ae39b4529d6dd95b88b548227012cec15f636b51163b26f83c707625a6306be8bc5c03d3002dcaa5a7d1b00000000000000000000000000000000000000000000000000000000000000",
+          "consentHash": "0xd5ae974ae938ccf780bb302a24dad397e7cfa2302af113cbb0a1711a65b52c85",
+          "expect": {
+            "verified": false,
+            "reason": "expiry_too_far"
+          }
+        }
+      ]
+    },
+    {
+      "id": "zeroed_signature",
+      "recordsChainId": "11155111",
+      "name": "agent.ether8.eth",
+      "node": "0x9baa58e03304519b5317a10306da765f30fd3d87779f57f94ba14fc7c508bccc",
+      "accountChainId": "11155111",
+      "now": "1800000000",
+      "accounts": [
+        {
+          "account": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+          "code": null,
+          "recordData": "0x000000000000000000000000000000000000000000000000000000006b4b238000000000000000000000000000000000000000000000000000000000000000400000000000000000000000000000000000000000000000000000000000000041000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "consentHash": "0x07d41412ebc47d7a4b1e212998a66055ac65ed6f7ab012dd0c68c02868dd9a27",
+          "expect": {
+            "verified": false,
+            "reason": "signature_mismatch"
+          }
+        }
+      ]
+    },
+    {
+      "id": "short_signature",
+      "recordsChainId": "11155111",
+      "name": "agent.ether8.eth",
+      "node": "0x9baa58e03304519b5317a10306da765f30fd3d87779f57f94ba14fc7c508bccc",
+      "accountChainId": "11155111",
+      "now": "1800000000",
+      "accounts": [
+        {
+          "account": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+          "code": null,
+          "recordData": "0x000000000000000000000000000000000000000000000000000000006b4b2380000000000000000000000000000000000000000000000000000000000000004000000000000000000000000000000000000000000000000000000000000000021234000000000000000000000000000000000000000000000000000000000000",
+          "consentHash": "0x07d41412ebc47d7a4b1e212998a66055ac65ed6f7ab012dd0c68c02868dd9a27",
+          "expect": {
+            "verified": false,
+            "reason": "signature_mismatch"
+          }
+        }
+      ]
+    },
+    {
+      "id": "zero_address_listed",
+      "recordsChainId": "11155111",
+      "name": "agent.ether8.eth",
+      "node": "0x9baa58e03304519b5317a10306da765f30fd3d87779f57f94ba14fc7c508bccc",
+      "accountChainId": "11155111",
+      "now": "1800000000",
+      "accounts": [
+        {
+          "account": "0x0000000000000000000000000000000000000000",
+          "code": null,
+          "recordData": "0x000000000000000000000000000000000000000000000000000000006b4b238000000000000000000000000000000000000000000000000000000000000000400000000000000000000000000000000000000000000000000000000000000041000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "consentHash": "0xa2ed7a78166a4eb14521cabc6fd5db4d78ec13a4e3f717800469d41a7c766a26",
+          "expect": {
+            "verified": false,
+            "reason": "signature_mismatch"
+          }
+        }
+      ]
+    },
+    {
+      "id": "erc1271_owner_valid",
+      "recordsChainId": "11155111",
+      "name": "agent.ether8.eth",
+      "node": "0x9baa58e03304519b5317a10306da765f30fd3d87779f57f94ba14fc7c508bccc",
+      "accountChainId": "11155111",
+      "now": "1800000000",
+      "accounts": [
+        {
+          "account": "0x00000000000000000000000000000000000E8a01",
+          "code": {
+            "owner": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+            "behaviour": "owner"
+          },
+          "recordData": "0x000000000000000000000000000000000000000000000000000000006b4b23800000000000000000000000000000000000000000000000000000000000000040000000000000000000000000000000000000000000000000000000000000004146377958e01979e792d00b58604b6f0afaa47fd914ea2be02fc6b5957fe5812144fa0be4cdaae40768b4ff52103123ef84e2f063dde0a24965c34217626420661b00000000000000000000000000000000000000000000000000000000000000",
+          "consentHash": "0xcf4df7bd72362271ba31a4014dd4c9a8526dcb3949aad8cf600fe87afeeef03c",
+          "expect": {
+            "verified": true,
+            "reason": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "erc1271_wrong_owner",
+      "recordsChainId": "11155111",
+      "name": "agent.ether8.eth",
+      "node": "0x9baa58e03304519b5317a10306da765f30fd3d87779f57f94ba14fc7c508bccc",
+      "accountChainId": "11155111",
+      "now": "1800000000",
+      "accounts": [
+        {
+          "account": "0x00000000000000000000000000000000000E8a01",
+          "code": {
+            "owner": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+            "behaviour": "owner"
+          },
+          "recordData": "0x000000000000000000000000000000000000000000000000000000006b4b23800000000000000000000000000000000000000000000000000000000000000040000000000000000000000000000000000000000000000000000000000000004187d8709a216ffacb315ce2de0b4e18bee6ab1617a3a08f6a74dbfa215ace0e6b3f5d03a410f7431ab9bff4dd216949b8db0d6e036d9ed5233f9e977fb1b9c3891b00000000000000000000000000000000000000000000000000000000000000",
+          "consentHash": "0xcf4df7bd72362271ba31a4014dd4c9a8526dcb3949aad8cf600fe87afeeef03c",
+          "expect": {
+            "verified": false,
+            "reason": "erc1271_rejected"
+          }
+        }
+      ]
+    },
+    {
+      "id": "erc1271_consent_for_sibling_wallet",
+      "recordsChainId": "11155111",
+      "name": "agent.ether8.eth",
+      "node": "0x9baa58e03304519b5317a10306da765f30fd3d87779f57f94ba14fc7c508bccc",
+      "accountChainId": "11155111",
+      "now": "1800000000",
+      "accounts": [
+        {
+          "account": "0x00000000000000000000000000000000000E8a02",
+          "code": {
+            "owner": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+            "behaviour": "owner"
+          },
+          "recordData": "0x000000000000000000000000000000000000000000000000000000006b4b23800000000000000000000000000000000000000000000000000000000000000040000000000000000000000000000000000000000000000000000000000000004146377958e01979e792d00b58604b6f0afaa47fd914ea2be02fc6b5957fe5812144fa0be4cdaae40768b4ff52103123ef84e2f063dde0a24965c34217626420661b00000000000000000000000000000000000000000000000000000000000000",
+          "consentHash": "0x5a474d9978a82983bb861c968b8131e606daf343146fcfb9c9e01253d61101c3",
+          "expect": {
+            "verified": false,
+            "reason": "erc1271_rejected"
+          }
+        }
+      ]
+    },
+    {
+      "id": "erc1271_accepts_any_bytes",
+      "recordsChainId": "11155111",
+      "name": "agent.ether8.eth",
+      "node": "0x9baa58e03304519b5317a10306da765f30fd3d87779f57f94ba14fc7c508bccc",
+      "accountChainId": "11155111",
+      "now": "1800000000",
+      "accounts": [
+        {
+          "account": "0x00000000000000000000000000000000000E8a01",
+          "code": {
+            "behaviour": "always_magic"
+          },
+          "recordData": "0x000000000000000000000000000000000000000000000000000000006b4b2380000000000000000000000000000000000000000000000000000000000000004000000000000000000000000000000000000000000000000000000000000000021234000000000000000000000000000000000000000000000000000000000000",
+          "consentHash": "0xcf4df7bd72362271ba31a4014dd4c9a8526dcb3949aad8cf600fe87afeeef03c",
+          "expect": {
+            "verified": true,
+            "reason": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "erc1271_wrong_value",
+      "recordsChainId": "11155111",
+      "name": "agent.ether8.eth",
+      "node": "0x9baa58e03304519b5317a10306da765f30fd3d87779f57f94ba14fc7c508bccc",
+      "accountChainId": "11155111",
+      "now": "1800000000",
+      "accounts": [
+        {
+          "account": "0x00000000000000000000000000000000000E8a01",
+          "code": {
+            "behaviour": "wrong_value"
+          },
+          "recordData": "0x000000000000000000000000000000000000000000000000000000006b4b23800000000000000000000000000000000000000000000000000000000000000040000000000000000000000000000000000000000000000000000000000000004146377958e01979e792d00b58604b6f0afaa47fd914ea2be02fc6b5957fe5812144fa0be4cdaae40768b4ff52103123ef84e2f063dde0a24965c34217626420661b00000000000000000000000000000000000000000000000000000000000000",
+          "consentHash": "0xcf4df7bd72362271ba31a4014dd4c9a8526dcb3949aad8cf600fe87afeeef03c",
+          "expect": {
+            "verified": false,
+            "reason": "erc1271_rejected"
+          }
+        }
+      ]
+    },
+    {
+      "id": "erc1271_returns_nothing",
+      "recordsChainId": "11155111",
+      "name": "agent.ether8.eth",
+      "node": "0x9baa58e03304519b5317a10306da765f30fd3d87779f57f94ba14fc7c508bccc",
+      "accountChainId": "11155111",
+      "now": "1800000000",
+      "accounts": [
+        {
+          "account": "0x00000000000000000000000000000000000E8a01",
+          "code": {
+            "behaviour": "returns_nothing"
+          },
+          "recordData": "0x000000000000000000000000000000000000000000000000000000006b4b23800000000000000000000000000000000000000000000000000000000000000040000000000000000000000000000000000000000000000000000000000000004146377958e01979e792d00b58604b6f0afaa47fd914ea2be02fc6b5957fe5812144fa0be4cdaae40768b4ff52103123ef84e2f063dde0a24965c34217626420661b00000000000000000000000000000000000000000000000000000000000000",
+          "consentHash": "0xcf4df7bd72362271ba31a4014dd4c9a8526dcb3949aad8cf600fe87afeeef03c",
+          "expect": {
+            "verified": false,
+            "reason": "erc1271_rejected"
+          }
+        }
+      ]
+    },
+    {
+      "id": "erc1271_reverts",
+      "recordsChainId": "11155111",
+      "name": "agent.ether8.eth",
+      "node": "0x9baa58e03304519b5317a10306da765f30fd3d87779f57f94ba14fc7c508bccc",
+      "accountChainId": "11155111",
+      "now": "1800000000",
+      "accounts": [
+        {
+          "account": "0x00000000000000000000000000000000000E8a01",
+          "code": {
+            "behaviour": "reverts"
+          },
+          "recordData": "0x000000000000000000000000000000000000000000000000000000006b4b23800000000000000000000000000000000000000000000000000000000000000040000000000000000000000000000000000000000000000000000000000000004146377958e01979e792d00b58604b6f0afaa47fd914ea2be02fc6b5957fe5812144fa0be4cdaae40768b4ff52103123ef84e2f063dde0a24965c34217626420661b00000000000000000000000000000000000000000000000000000000000000",
+          "consentHash": "0xcf4df7bd72362271ba31a4014dd4c9a8526dcb3949aad8cf600fe87afeeef03c",
+          "expect": {
+            "verified": false,
+            "reason": "erc1271_reverted"
+          }
+        }
+      ]
+    },
+    {
+      "id": "delegated_eoa_without_erc1271",
+      "recordsChainId": "11155111",
+      "name": "agent.ether8.eth",
+      "node": "0x9baa58e03304519b5317a10306da765f30fd3d87779f57f94ba14fc7c508bccc",
+      "accountChainId": "11155111",
+      "now": "1800000000",
+      "accounts": [
+        {
+          "account": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+          "code": {
+            "behaviour": "reverts"
+          },
+          "recordData": "0x000000000000000000000000000000000000000000000000000000006b4b238000000000000000000000000000000000000000000000000000000000000000400000000000000000000000000000000000000000000000000000000000000041ab2cf808b9465efe18de98a3517274e00c5f1a88044570c4454f38f6f3b56fbc19ef793bfc674c6939c3682b1f8dc0a0920535235313367a8f243d474ed7c7811b00000000000000000000000000000000000000000000000000000000000000",
+          "consentHash": "0x643159d5de5ec10859b865156ecd505ecb80662693259c854eb09535a5aa88ba",
+          "expect": {
+            "verified": false,
+            "reason": "erc1271_reverted"
+          }
+        }
+      ]
+    },
+    {
+      "id": "delegated_eoa_with_erc1271",
+      "recordsChainId": "11155111",
+      "name": "agent.ether8.eth",
+      "node": "0x9baa58e03304519b5317a10306da765f30fd3d87779f57f94ba14fc7c508bccc",
+      "accountChainId": "11155111",
+      "now": "1800000000",
+      "accounts": [
+        {
+          "account": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+          "code": {
+            "owner": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+            "behaviour": "owner"
+          },
+          "recordData": "0x000000000000000000000000000000000000000000000000000000006b4b238000000000000000000000000000000000000000000000000000000000000000400000000000000000000000000000000000000000000000000000000000000041ab2cf808b9465efe18de98a3517274e00c5f1a88044570c4454f38f6f3b56fbc19ef793bfc674c6939c3682b1f8dc0a0920535235313367a8f243d474ed7c7811b00000000000000000000000000000000000000000000000000000000000000",
+          "consentHash": "0x643159d5de5ec10859b865156ecd505ecb80662693259c854eb09535a5aa88ba",
+          "expect": {
+            "verified": true,
+            "reason": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "v_zero_one",
+      "recordsChainId": "11155111",
+      "name": "agent.ether8.eth",
+      "node": "0x9baa58e03304519b5317a10306da765f30fd3d87779f57f94ba14fc7c508bccc",
+      "accountChainId": "11155111",
+      "now": "1800000000",
+      "accounts": [
+        {
+          "account": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+          "code": null,
+          "recordData": "0x000000000000000000000000000000000000000000000000000000006b4b2380000000000000000000000000000000000000000000000000000000000000004000000000000000000000000000000000000000000000000000000000000000416699d53ed89893edccd14b25ed330c4064a66016a15f0216e2e793d51c321c6b2f933eb814a1de3375ba0ccd1a14893740b9dd1bafcbe5bf98c79d27606a08270000000000000000000000000000000000000000000000000000000000000000",
+          "consentHash": "0x07d41412ebc47d7a4b1e212998a66055ac65ed6f7ab012dd0c68c02868dd9a27",
+          "expect": {
+            "verified": false,
+            "reason": "signature_mismatch"
+          }
+        }
+      ]
+    },
+    {
+      "id": "high_s_signature",
+      "recordsChainId": "11155111",
+      "name": "agent.ether8.eth",
+      "node": "0x9baa58e03304519b5317a10306da765f30fd3d87779f57f94ba14fc7c508bccc",
+      "accountChainId": "11155111",
+      "now": "1800000000",
+      "accounts": [
+        {
+          "account": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+          "code": null,
+          "recordData": "0x000000000000000000000000000000000000000000000000000000006b4b2380000000000000000000000000000000000000000000000000000000000000004000000000000000000000000000000000000000000000000000000000000000416699d53ed89893edccd14b25ed330c4064a66016a15f0216e2e793d51c321c6bd06cc147eb5e21cc8a45f332e5eb76c779f4ffcaff7cba7c270ac1656fcc391a1c00000000000000000000000000000000000000000000000000000000000000",
+          "consentHash": "0x07d41412ebc47d7a4b1e212998a66055ac65ed6f7ab012dd0c68c02868dd9a27",
+          "expect": {
+            "verified": true,
+            "reason": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "erc1271_long_return",
+      "recordsChainId": "11155111",
+      "name": "agent.ether8.eth",
+      "node": "0x9baa58e03304519b5317a10306da765f30fd3d87779f57f94ba14fc7c508bccc",
+      "accountChainId": "11155111",
+      "now": "1800000000",
+      "accounts": [
+        {
+          "account": "0x00000000000000000000000000000000000E8a01",
+          "code": {
+            "behaviour": "magic_long"
+          },
+          "recordData": "0x000000000000000000000000000000000000000000000000000000006b4b23800000000000000000000000000000000000000000000000000000000000000040000000000000000000000000000000000000000000000000000000000000004146377958e01979e792d00b58604b6f0afaa47fd914ea2be02fc6b5957fe5812144fa0be4cdaae40768b4ff52103123ef84e2f063dde0a24965c34217626420661b00000000000000000000000000000000000000000000000000000000000000",
+          "consentHash": "0xcf4df7bd72362271ba31a4014dd4c9a8526dcb3949aad8cf600fe87afeeef03c",
+          "expect": {
+            "verified": true,
+            "reason": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "record_trailing_bytes",
+      "recordsChainId": "11155111",
+      "name": "agent.ether8.eth",
+      "node": "0x9baa58e03304519b5317a10306da765f30fd3d87779f57f94ba14fc7c508bccc",
+      "accountChainId": "11155111",
+      "now": "1800000000",
+      "accounts": [
+        {
+          "account": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+          "code": null,
+          "recordData": "0x000000000000000000000000000000000000000000000000000000006b4b2380000000000000000000000000000000000000000000000000000000000000004000000000000000000000000000000000000000000000000000000000000000416699d53ed89893edccd14b25ed330c4064a66016a15f0216e2e793d51c321c6b2f933eb814a1de3375ba0ccd1a14893740b9dd1bafcbe5bf98c79d27606a08271b000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "consentHash": "0x07d41412ebc47d7a4b1e212998a66055ac65ed6f7ab012dd0c68c02868dd9a27",
+          "expect": {
+            "verified": false,
+            "reason": "malformed_record"
+          }
+        }
+      ]
+    },
+    {
+      "id": "independent_results",
+      "recordsChainId": "11155111",
+      "name": "agent.ether8.eth",
+      "node": "0x9baa58e03304519b5317a10306da765f30fd3d87779f57f94ba14fc7c508bccc",
+      "accountChainId": "11155111",
+      "now": "1800000000",
+      "accounts": [
+        {
+          "account": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+          "code": null,
+          "recordData": "0x000000000000000000000000000000000000000000000000000000006b4b2380000000000000000000000000000000000000000000000000000000000000004000000000000000000000000000000000000000000000000000000000000000416699d53ed89893edccd14b25ed330c4064a66016a15f0216e2e793d51c321c6b2f933eb814a1de3375ba0ccd1a14893740b9dd1bafcbe5bf98c79d27606a08271b00000000000000000000000000000000000000000000000000000000000000",
+          "consentHash": "0x07d41412ebc47d7a4b1e212998a66055ac65ed6f7ab012dd0c68c02868dd9a27",
+          "expect": {
+            "verified": true,
+            "reason": null
+          }
+        },
+        {
+          "account": "0x00000000000000000000000000000000000E8a01",
+          "code": {
+            "behaviour": "reverts"
+          },
+          "recordData": "0x000000000000000000000000000000000000000000000000000000006b4b23800000000000000000000000000000000000000000000000000000000000000040000000000000000000000000000000000000000000000000000000000000004146377958e01979e792d00b58604b6f0afaa47fd914ea2be02fc6b5957fe5812144fa0be4cdaae40768b4ff52103123ef84e2f063dde0a24965c34217626420661b00000000000000000000000000000000000000000000000000000000000000",
+          "consentHash": "0xcf4df7bd72362271ba31a4014dd4c9a8526dcb3949aad8cf600fe87afeeef03c",
+          "expect": {
+            "verified": false,
+            "reason": "erc1271_reverted"
+          }
+        },
+        {
+          "account": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+          "code": null,
+          "recordData": "0x000000000000000000000000000000000000000000000000000000006b49d20000000000000000000000000000000000000000000000000000000000000000400000000000000000000000000000000000000000000000000000000000000041797257a7162e48ff9b09aacdb48e54a370bbe1e1fd98525249d5c896f2bcb55544388260f4919992af6877904164369cceafaf0ee3a3e057b47ba662a56d53121b00000000000000000000000000000000000000000000000000000000000000",
+          "consentHash": "0xd73ed030d4e3c1e0c6291773d2d3255b83487b91a41937165f6f12e01edbddb1",
+          "expect": {
+            "verified": false,
+            "reason": "expired"
+          }
+        },
+        {
+          "account": "0x00000000000000000000000000000000000E8a02",
+          "code": {
+            "behaviour": "always_magic"
+          },
+          "recordData": "0x01",
+          "consentHash": "0x0bc90ce1c7e71dcbf5ec887d5dee247426f81b32ecd7a50fbcb5d612b4f56967",
+          "expect": {
+            "verified": false,
+            "reason": "malformed_record"
+          }
+        },
+        {
+          "account": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+          "code": null,
+          "recordData": "0x000000000000000000000000000000000000000000000000000000006b4b238000000000000000000000000000000000000000000000000000000000000000400000000000000000000000000000000000000000000000000000000000000041d401708e4ff6e368a5190f57f841df0730b705ee1764e99cf158bc9352051b8b43a3700ea5d86aca616b5b12e65adc2bd4412920eae26f9b30dd7afa09e60b461b00000000000000000000000000000000000000000000000000000000000000",
+          "consentHash": "0xa091b72a2c33a4ca91fb5c3d1c40af97c63c60ea56fd99170a6b1443e97a2fc8",
+          "expect": {
+            "verified": true,
+            "reason": null
+          }
+        }
+      ]
+    }
+  ]
+}
